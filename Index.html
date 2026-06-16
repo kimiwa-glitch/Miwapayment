@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KIMIWA -  ALL PAYMENT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Miwa - GANTI DENGAN GAMBAR MIWA LO */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://wallpapercave.com/wp/wp8932925.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+        }
+
+        /* Dark Overlay biar card keliatan - dengan sentuhan merah */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(139,0,0,0.5) 100%);
+            z-index: -1;
+        }
+
+        /* Floating particles merah */
+        .particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #ff3333;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatRed 8s infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatRed {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1) rotate(360deg);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(20, 15, 20, 0.92);
+            backdrop-filter: blur(15px);
+            border-radius: 48px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 51, 51, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 30px rgba(255, 51, 51, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 51, 51, 0.7);
+            box-shadow: 0 0 35px rgba(255, 51, 51, 0.25);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(255, 51, 51, 0.12), rgba(139, 0, 0, 0.08));
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 51, 51, 0.25);
+        }
+
+        .miwa-icon {
+            font-size: 55px;
+            filter: drop-shadow(0 0 10px rgba(255, 51, 51, 0.6));
+            animation: floatIcon 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+
+        /* Content */
+        .content {
+            padding: 28px;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: rgba(255, 51, 51, 0.08);
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-left: 3px solid #ff3333;
+            border-right: 3px solid #ff3333;
+        }
+
+        .quote-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.75);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .quote-author {
+            font-size: 10px;
+            color: #ff5555;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Payment Methods */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .method-card {
+            background: rgba(30, 20, 25, 0.8);
+            border: 1px solid rgba(255, 51, 51, 0.25);
+            border-radius: 20px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-3px);
+            border-color: #ff3333;
+            box-shadow: 0 5px 15px rgba(255, 51, 51, 0.25);
+        }
+
+        .method-card.selected {
+            border-color: #ff3333;
+            background: rgba(255, 51, 51, 0.12);
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.25);
+        }
+
+        .method-icon {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .method-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Detail Panel */
+        .detail-panel {
+            background: rgba(30, 20, 25, 0.8);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            display: none;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 51, 51, 0.25);
+        }
+
+        .detail-panel.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .qr-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+        }
+
+        .qr-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-note {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 10px;
+        }
+
+        .number-box {
+            background: rgba(0,0,0,0.4);
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 14px;
+            border: 1px solid rgba(255, 51, 51, 0.2);
+        }
+
+        .number-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .number-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff5555;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            transform: scale(0.96);
+            box-shadow: 0 4px 12px rgba(255, 51, 51, 0.4);
+        }
+
+        /* Confirm Button */
+        .confirm-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 51, 51, 0.45);
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255,255,255,0.35);
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1020, #120a18);
+            border-radius: 36px;
+            padding: 28px;
+            max-width: 300px;
+            margin: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 51, 51, 0.4);
+        }
+
+        .modal-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 28px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff3333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 1100;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles merah -->
+    <div id="particles"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="miwa-icon">PAYMENT</div>
+                <h1>KIMIWA</h1>
+                <p>「 KIMIWA • PAYMENT 」</p>
+            </div>
+
+            <div class="content">
+                <div class="quote-box">
+                    <div class="quote-text">
+                        "Orang sukses bukan yang tidak pernah gagal, tapi yang tidak pernah menyerah!"
+                    </div>
+                    <div class="quote-author">— KIMIWA —</div>
+                </div>
+
+                <div class="section-title">
+                    <span>•</span> Pilih Metode <span>•</span>
+                </div>
+                <div class="methods-grid">
+                    <div class="method-card" data-method="qris">
+                        <div class="method-icon">💳</div>
+                        <div class="method-name">QRIS</div>
+                    </div>
+                    <div class="method-card" data-method="dana">
+                        <div class="method-icon">💳</div>
+                        <div class="method-name">DANA</div>
+                    </div>
+                    <div class="method-card" data-method="gopay">
+                        <div class="method-icon">💳</div>
+                        <div class="method-name">GoPay</div>
+                    </div>
+                </div>
+
+                <!-- QRIS Panel -->
+                <div id="panelQris" class="detail-panel">
+                    <div class="qr-wrapper">
+                        <div class="qr-image">
+                            <img id="qrisImage" src="https://placehold.co/300x300/ff3333/white?text=QRIS" alt="QRIS">
+                        </div>
+                        <div class="qr-note"> Scan QR menggunakan DANA, GoPay, OVO, ShopeePay</div>
+                    </div>
+                    <div class="number-box">
+                        <div class="number-label"> NAMA QRIS </div>
+                        <div class="number-value" id="qrisNumber">CLICK</div>
+                        <button class="copy-btn" onclick="copyNumber('https://files.catbox.moe/j6fgvb.jpg')">📋 Salin Nomor</button>
+                    </div>
+                </div>
+
+                <!-- DANA Panel -->
+                <div id="panelDana" class="detail-panel">
+                    <div class="qr-wrapper">
+                        <div style="font-size: 55px; text-align: center;">💳</div>
+                        <div class="number-box" style="margin-top: 0;">
+                            <div class="number-label"> Nomor DANA </div>
+                            <div class="number-value" id="danaNumber">0831-9888-5070</div>
+                            <button class="copy-btn" onclick="copyNumber('083198885070')">📋 Salin Nomor</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GoPay Panel -->
+                <div id="panelGopay" class="detail-panel">
+                    <div class="qr-wrapper">
+                        <div style="font-size: 55px; text-align: center;">💳</div>
+                        <div class="number-box" style="margin-top: 0;">
+                            <div class="number-label">Nomor GoPay </div>
+                            <div class="number-value" id="gopayNumber">0831-9888-5070</div>
+                            <button class="copy-btn" onclick="copyNumber('083198885070')">📋 Salin Nomor</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="confirm-btn" id="confirmBtn">
+                    Konfirmasi Transfer 
+                </button>
+
+                <div class="footer-note">
+                    KIMIWA Payment • Aman & Terpercaya<br>
+                    "Jangan tunda apa yang bisa kamu lakukan hari ini"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🔴</div>
+            <div class="modal-title" id="modalTitle">Konfirmasi Berhasil!</div>
+            <div class="modal-message" id="modalMessage">
+                "Jangan tunda apa yang bisa kamu lakukan hari ini."
+            </div>
+            <button class="modal-close" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">📋 Nomor berhasil disalin! 「 Miwa 」</div>
+
+    <script>
+        // ============ KONFIGURASI ============
+        // GANTI DENGAN NOMOR ASLI LO
+        const CONFIG = {
+            danaNumber: "0831-9888-5070",
+            gopayNumber: "0831-9888-5070",
+            qrisNumber: "TOKO KIKI",
+            qrisImageUrl: "https://files.catbox.moe/a3mzj7.jpg"
+        };
+
+        function formatPhoneNumber(number) {
+            if (!number) return '';
+            return number.replace(/(\d{4})(\d{4})(\d{4})/, '$1-$2-$3');
+        }
+
+        document.getElementById('danaNumber').innerText = formatPhoneNumber(CONFIG.danaNumber);
+        document.getElementById('gopayNumber').innerText = formatPhoneNumber(CONFIG.gopayNumber);
+        document.getElementById('qrisNumber').innerText = formatPhoneNumber(CONFIG.qrisNumber);
+        
+        const qrisImg = document.getElementById('qrisImage');
+        if (qrisImg) qrisImg.src = CONFIG.qrisImageUrl;
+
+        // Floating particles merah
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.animationDuration = Math.random() * 3 + 5 + 's';
+                p.style.width = Math.random() * 6 + 3 + 'px';
+                p.style.height = p.style.width;
+                p.style.background = `hsl(${Math.random() * 20 + 350}, 100%, 55%)`;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        let selectedMethod = "qris";
+        const methodCards = document.querySelectorAll('.method-card');
+        const panelQris = document.getElementById('panelQris');
+        const panelDana = document.getElementById('panelDana');
+        const panelGopay = document.getElementById('panelGopay');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const modal = document.getElementById('modal');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.innerHTML = msg;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2000);
+        }
+
+        window.copyNumber = (number) => {
+            navigator.clipboard.writeText(number);
+            showToast('📋 Nomor berhasil disalin! 「 Miwa Red 」');
+        };
+
+        methodCards.forEach(card => {
+            card.addEventListener('click', () => {
+                methodCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedMethod = card.dataset.method;
+                
+                panelQris.classList.remove('active');
+                panelDana.classList.remove('active');
+                panelGopay.classList.remove('active');
+                
+                if (selectedMethod === 'qris') panelQris.classList.add('active');
+                else if (selectedMethod === 'dana') panelDana.classList.add('active');
+                else if (selectedMethod === 'gopay') panelGopay.classList.add('active');
+            });
+        });
+
+        methodCards[0].classList.add('selected');
+        panelQris.classList.add('active');
+
+        function showModal(success, title, msg) {
+            document.getElementById('modalIcon').innerHTML = success ? '🔴' : '❌';
+            document.getElementById('modalTitle').innerHTML = title;
+            document.getElementById('modalMessage').innerHTML = msg;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() { modal.style.display = 'none'; }
+
+        confirmBtn.addEventListener('click', () => {
+            const methodNames = { qris: 'QRIS', dana: 'DANA', gopay: 'GoPay' };
+            const targetNumber = CONFIG[selectedMethod + 'Number'];
+            
+            const confirmMsg = confirm(
+                `Konfirmasi Transfer Miwa \n\n` +
+                `Metode: ${methodNames[selectedMethod]}\n` +
+                `Tujuan: ${formatPhoneNumber(targetNumber)}\n\n` +
+                `"Apakah sudah transfer?"`
+            );
+            
+            if (confirmMsg) {
+                const transaction = {
+                    id: 'MIWA' + Date.now(),
+                    method: methodNames[selectedMethod],
+                    number: targetNumber,
+                    time: new Date().toLocaleString('id-ID')
+                };
+                
+                let history = JSON.parse(localStorage.getItem('miwa_payment_red') || '[]');
+                history.unshift(transaction);
+                localStorage.setItem('miwa_payment_red', JSON.stringify(history.slice(0, 50)));
+                
+                showModal(true, 'Berhasil!', `"Transfer ${methodNames[selectedMethod]} diterima! Terima kasih sudah support Miwa."\n\nID: ${transaction.id}`);
+                console.log('Miwa Payment Red:', transaction);
+            }
+        });
+
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    </script>
+</body>
+  </html>
